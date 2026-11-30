@@ -26,15 +26,12 @@
 - Quem completar 18 anos pode criar conta normalmente, sem vínculo com cadastros anteriores de menor, que já terão sido excluídos.
 - Não há publicidade ou marketing que anuncie o público "+18". A restrição aparece apenas na validação do cadastro.
 
-## 5. Riscos assumidos
+## 5. Declaração de idade e responsabilidade
 
-**Controle adotado:** autodeclaração de data de nascimento, sem verificação de identidade. Essa escolha foi feita pelo responsável para o MVP, com aceitação do risco residual de declaração falsa. A verificação por documento ou gov.br fica como alternativa para revisão futura.
-
-Esta regra reduz o tratamento de dados de menores, mas não elimina toda a responsabilidade do Aprova.ia:
-
-- A Lei nº 15.211/2025 (ECA Digital) pode aplicar obrigações a serviços digitais prováveis de serem acessados por crianças e adolescentes, mesmo sem público declarado. A autodeclaração de idade pode não ser suficiente para afastar essas obrigações. Esse é um risco aceito, a ser reavaliado se o ECA Digital e sua regulamentação exigirem verificação adicional.
-- Se soubermos que um menor usa a conta, precisamos agir. Ignorar um caso conhecido aumenta o risco regulatório e civil.
-- O público do ENEM inclui muitos estudantes com 17 anos. A regra reduz esse público no MVP.
+1. A idade é informada pelo próprio usuário no cadastro. A declaração é de responsabilidade exclusiva de quem a faz, conforme os [Termos de Uso](./TERMOS_DE_USO.md), seção 3.3.
+2. Ao tomar conhecimento de conta de menor de 18 anos, o Aprova.ia aplica imediatamente a suspensão, o bloqueio de envio e a exclusão de dados previstos nesta política e na [Política de Retenção e Exclusão](./RETENCAO_E_EXCLUSAO.md).
+3. Canal de denúncia: qualquer pessoa pode comunicar a existência de conta de menor pelo formulário Ajuda e Privacidade. Denúncias são analisadas em até 2 dias úteis.
+4. Não há obrigação de verificação de identidade além da declaração prevista no item 1, salvo exigência legal superveniente, caso em que a política será revisada.
 
 ## 6. Requisitos técnicos
 

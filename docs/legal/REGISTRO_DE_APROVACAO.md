@@ -14,7 +14,7 @@
 ## 2. Decisões adotadas
 
 - Idade mínima de **18 anos**, validada por data de nascimento no cadastro. Menores não criam conta, com ou sem responsável.
-- Controle de idade: **autodeclaração** (sem verificação de identidade). Risco residual de declaração falsa aceito pelo responsável. Ao identificar menor, a conta é suspensa e os dados são excluídos. Verificação por documento ou gov.br fica para revisão futura.
+- Controle de idade: **autodeclaração** do usuário, com suspensão e exclusão ao identificar menor e canal de denúncia.
 - Controlador: Otavio Sbampato; canal de privacidade: formulário no próprio Serviço.
 - Prazos: resultados salvos por 12 meses; dados fiscais por 5 anos; logs de acesso por 6 meses; backups por 35 dias; arquivos temporários por 24 horas.
 - Direito de arrependimento: 7 dias com reembolso integral.
