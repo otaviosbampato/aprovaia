@@ -10,7 +10,7 @@
 
 - **Produto inicial:** correção assistida por IA de redações no modelo do ENEM.
 - **Exame suportado no MVP:** somente ENEM.
-- **Usuários:** estudantes, inclusive menores de idade.
+- **Usuários:** estudantes com 18 anos ou mais. Menores de 18 anos não podem criar conta (ver [Idade Mínima e Bloqueio de Menores](./legal/MENORES_E_RESPONSAVEIS.md)).
 - **Entradas do MVP:** texto digitado e arquivos PDF/DOCX.
 - **Fora do MVP:** correção de vestibulares, questões, chat, dashboard de progresso, simulados e envio de imagens/OCR.
 
@@ -83,7 +83,7 @@ Restrições obrigatórias para a futura Etapa 8:
 
 ## 4. LGPD, privacidade e menores
 
-A presença de menores torna necessária revisão jurídica específica antes da coleta real de dados. As decisões abaixo são uma base mínima de produto, **não aconselhamento jurídico**.
+A regra de idade mínima de 18 anos reduz a exposição a menores, mas a revisão das políticas legais continua recomendada antes da coleta real. As decisões abaixo são uma base mínima de produto, **não aconselhamento jurídico**.
 
 ### 4.1 Retenção aprovada para o MVP
 
@@ -104,7 +104,7 @@ Antes de coletar contas ou textos reais, o responsável deverá obter:
 - termos de uso;
 - política de privacidade;
 - base legal para cada finalidade;
-- fluxo de consentimento e autorização do responsável para menores;
+- verificação de idade mínima de 18 anos no cadastro (sem fluxo parental, ver [MENORES_E_RESPONSAVEIS.md](./legal/MENORES_E_RESPONSAVEIS.md));
 - política de retenção, exportação e exclusão;
 - contato do encarregado/DPO;
 - relação de operadores/suboperadores de IA, pagamentos, hospedagem e analytics;
@@ -181,7 +181,7 @@ Decisões disponíveis:
 - [x] cartilha 2026 selecionada;
 - [x] cartilha 2026 recolocada e checksum confirmado em 30/11/2026 (`3782d967330ae9bdda83667cf7680834fd89107b1db2123bbd9707c6cdaf1413`); URL primária oficial ainda pendente de registro;
 - [ ] revisão jurídica de LGPD e menores;
-- [ ] consentimento e fluxo para responsável de menor;
+- [x] decisão: idade mínima de 18 anos, sem consentimento ou fluxo parental (validação no cadastro implementada na Etapa 3);
 - [ ] provedor de pagamento contratado e sandbox configurado;
 - [ ] custos reais de correção medidos;
 - [ ] licença das questões;
@@ -191,7 +191,7 @@ Decisões disponíveis:
 
 ## 9. Riscos e bloqueios
 
-1. **Alto — Menores:** não iniciar coleta real de dados antes de apoio jurídico e consentimento parental adequado.
+1. **Alto — Menores:** o produto é restrito a maiores de 18 anos (sem fluxo parental). Não iniciar coleta real de dados antes de publicar os documentos legais e, de preferência, obter revisão jurídica da regra de idade e de autodeclaração.
 2. **Alto — Cartilha:** o arquivo recolocado foi validado pelo título, órgão, data de publicação, formato, 82 páginas A4 e checksum. A correção oficializada na Etapa 4 continua dependente do registro da URL primária oficial; nenhuma regra foi incorporada nesta etapa.
 3. **Alto — Custo da IA:** preços são provisórios até medir tokens e custo p95.
 4. **Alto — Questões:** fonte/licença pendente; manter o banco fora do MVP.

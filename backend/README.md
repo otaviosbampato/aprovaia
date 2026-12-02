@@ -1,6 +1,6 @@
 # Backend
 
-Infraestrutura FastAPI da Etapa 2. Esta entrega expõe somente liveness e readiness; autenticação, checkout, upload e correção de redações permanecem fora do escopo.
+API FastAPI do Aprova.ia. Inclui infraestrutura (Etapa 2) e autenticação (Etapa 3). Checkout, upload e correção de redações permanecem fora do escopo.
 
 ## Configuração local
 
@@ -33,13 +33,34 @@ alembic -c alembic.ini downgrade base
 
 ```bash
 cd backend
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
 Endpoints de operação:
 
 - `GET /health/live`: confirma que o processo responde.
 - `GET /health/ready`: confirma conectividade com o banco ou retorna `503`.
+
+Autenticação (sessão por cookie `HttpOnly`; respostas com `Cache-Control: no-store`):
+
+| Rota | Função |
+| --- | --- |
+| `POST /auth/register` | Cadastro (18+ validado no servidor). Resposta `202` genérica. |
+| `POST /auth/verify-email` | Confirma e-mail com token de uso único (24 h). |
+| `POST /auth/resend-verification` | Novo link de confirmação. `202` genérico. |
+| `POST /auth/login` / `POST /auth/logout` | Abre/encerra a sessão (cookie). |
+| `POST /auth/forgot-password` / `POST /auth/reset-password` | Recuperação de senha (token de 1 h, uso único; encerra todas as sessões). |
+| `GET/PATCH /users/me` | Perfil. |
+| `POST /users/me/change-password` | Troca de senha; encerra as outras sessões. |
+| `POST /users/me/delete` | Exclui a conta (corpo: `{"password": ...}`). |
+
+Regras importantes:
+
+- **Origin obrigatório:** `POST/PATCH/PUT/DELETE` precisam do cabeçalho `Origin` presente em `CORS_ORIGINS`, senão `403 untrusted_origin` (defesa contra CSRF). Navegadores enviam sozinhos; clientes como `curl` precisam enviar `-H "Origin: ..."`.
+- **Mesmo domínio raiz:** com `SameSite=lax`, site e API precisam estar sob o mesmo domínio registrável (ex.: `app.exemplo.com` e `api.exemplo.com`, usando `SESSION_COOKIE_DOMAIN=.exemplo.com`).
+- **Rate limit em memória:** vale por processo (uma instância). Atrás de proxy, rode o uvicorn com `--proxy-headers --forwarded-allow-ips=<IP do proxy>` para enxergar o IP real. Com várias instâncias, será preciso um armazenamento compartilhado.
+- **Staging/produção** exigem `EMAIL_BACKEND=smtp` + `SMTP_HOST`, cookie `secure` e `FRONTEND_BASE_URL` em `https`; a aplicação não inicia sem isso.
+- **Administração mínima:** `python -m app.cli suspend-user EMAIL` e `python -m app.cli delete-user EMAIL` (suspensão/exclusão de menores identificados).
 
 ## Testes
 
@@ -58,7 +79,14 @@ pytest -q
 | `LOG_LEVEL` | Nível de logs estruturais. |
 | `DATABASE_URL` | URL do PostgreSQL ou SQLite local. |
 | `CORS_ORIGINS` | Lista de origens separadas por vírgula. |
+| `FRONTEND_BASE_URL` | Base dos links enviados por e-mail (`/verificar-email`, `/redefinir-senha`). |
+| `TERMS_VERSION` / `PRIVACY_VERSION` | Versões gravadas no aceite do cadastro. |
+| `SESSION_COOKIE_NAME` / `_DOMAIN` / `_SAMESITE` / `_SECURE` | Cookie de sessão (`secure` automático fora de dev/test). |
+| `SESSION_TTL_DAYS` | Duração fixa da sessão (1–90, padrão 14). |
+| `RATE_LIMIT_ENABLED` | Liga/desliga limites de tentativas. |
+| `EMAIL_BACKEND` / `EMAIL_FROM` | `console` (dev/test) ou `smtp`. |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` / `SMTP_STARTTLS` | Servidor SMTP (qualquer provedor). |
 
-## Pendências da próxima etapa
+## Pendências
 
-Este esqueleto não cria contas, planos, assinaturas, checkout, tabelas de usuários ou pipeline de correção. Esses recursos dependem das etapas posteriores do handoff e das decisões jurídicas/comerciais ainda bloqueadas.
+Ainda não existem planos, assinaturas, checkout, upload ou pipeline de correção; dependem das etapas posteriores do handoff e das decisões jurídicas/comerciais. Pendências específicas da autenticação estão em [docs/PRODUTO_ETAPA_3.md](../docs/PRODUTO_ETAPA_3.md).

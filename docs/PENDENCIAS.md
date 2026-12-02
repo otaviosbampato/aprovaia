@@ -1,6 +1,6 @@
 # Pendências — Etapas 1 e 2
 
-**Atualizado em:** 30/11/2026  
+**Atualizado em:** 02/12/2026  
 **Objetivo:** separar claramente o que ainda exige ação humana do que já está implementado e indicar exatamente o que deve ser criado ou baixado.
 
 ## Leitura rápida
@@ -13,7 +13,7 @@ Existem pendências de produto, comprovação documental, infraestrutura externa
 
 ### P0 — Higienizar credenciais que tenham estado no `.env` (RESOLVIDO)
 
-### P1 — Confirmar a origem oficial da cartilha
+### P1 — Confirmar a origem oficial da cartilha (RESOLVIDO)
 
 **Situação:** o PDF em `docs/cartilha_enem_2026.pdf` passou nas validações técnica e de conteúdo, mas ainda falta registrar a URL primária oficial do gov.br/Inep.
 
@@ -27,38 +27,35 @@ Existem pendências de produto, comprovação documental, infraestrutura externa
    - `3782d967330ae9bdda83667cf7680834fd89107b1db2123bbd9707c6cdaf1413`
 5. Informar neste chat apenas a URL pública e a data de acesso. Não enviar credenciais ou cookies.
 
-**Eu posso fazer depois:** registrar a URL, a data, o checksum, comparar o PDF baixado e fechar a pendência documental.
+url download: https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/cartilha_enem_2026.pdf
+url pagina: https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/a-redacao-do-enem-2026-cartilha-do-a-participante
 
-**Por que bloqueia:** sem a origem primária registrada, a cartilha não deve ser transformada nas regras oficiais da Etapa 4.
+### P2 — Políticas legais e proteção de menores (REDIGIDAS — PUBLICAÇÃO PENDENTE DE DATA E REVISÃO FINAL)
 
-### P2 — Revisão jurídica e proteção de menores
+**Situação:** as políticas foram redigidas em [docs/legal/](./legal/) com as decisões adotadas pelo responsável:
 
-**Situação:** as decisões de retenção da Etapa 1 são apenas uma base operacional e não substituem revisão jurídica.
+- **Idade mínima de 18 anos.** Menores não criam conta, com ou sem autorização de responsáveis. A validação é feita por data de nascimento no cadastro, sem fluxo parental e sem coleta de dados de responsáveis.
+- Textos de menores não são coletados nem usados para treino.
+- Os demais itens estão descritos em cada documento.
 
-**Você deve fazer manualmente, com profissional jurídico habilitado:**
+Documentos:
 
-- aprovar termos de uso;
-- aprovar política de privacidade;
-- definir as bases legais das finalidades;
-- definir consentimento verificável do responsável para menores;
-- definir processo de exportação, correção e exclusão;
-- definir prazos legais para dados de faturamento, segurança e backups;
-- definir DPO/encarregado e canal de contato;
-- aprovar relação de operadores/suboperadores e localização do processamento;
-- aprovar aviso de que a avaliação é assistida por IA e não é nota oficial;
-- confirmar se o produto poderá processar textos de menores antes de existir o fluxo parental.
+- [TERMOS_DE_USO.md](./legal/TERMOS_DE_USO.md);
+- [POLITICA_DE_PRIVACIDADE.md](./legal/POLITICA_DE_PRIVACIDADE.md);
+- [MENORES_E_RESPONSAVEIS.md](./legal/MENORES_E_RESPONSAVEIS.md) (regra de idade mínima e bloqueio);
+- [RETENCAO_E_EXCLUSAO.md](./legal/RETENCAO_E_EXCLUSAO.md);
+- [REGISTRO_DE_APROVACAO.md](./legal/REGISTRO_DE_APROVACAO.md).
 
-Arquivos esperados após aprovação:
+**Você deve fazer:**
 
-- `docs/legal/TERMOS_DE_USO.md`;
-- `docs/legal/POLITICA_DE_PRIVACIDADE.md`;
-- `docs/legal/MENORES_E_RESPONSAVEIS.md`;
-- `docs/legal/RETENCAO_E_EXCLUSAO.md`;
-- `docs/legal/REGISTRO_DE_APROVACAO.md`.
+- confirmar as decisões do registro, principalmente a idade mínima e a responsabilidade por cadastros falsos;
+- decidir se vai contratar revisão jurídica antes da publicação (recomendado, mas não bloqueia o MVP sem coleta real);
+- publicar os documentos com data de vigência;
+- confirmar os operadores definitivos após a escolha de infraestrutura (P3).
 
-**Eu posso fazer depois:** formatar os textos aprovados para o projeto e implementar os fluxos técnicos nas etapas correspondentes. Não posso substituir a revisão jurídica.
+**Controle de idade:** autodeclaração no cadastro, com suspensão, exclusão e canal de denúncia. Ver [MENORES_E_RESPONSAVEIS.md](./legal/MENORES_E_RESPONSAVEIS.md), seção 5.
 
-**Bloqueio:** não abrir contas, não coletar textos reais nem publicar enquanto estes itens obrigatórios não estiverem aprovados.
+**Bloqueio:** não coletar dados reais antes de publicar os documentos e implementar a validação de idade, exportação e exclusão.
 
 ### P3 — Decisões de infraestrutura
 
@@ -237,7 +234,7 @@ O PDF da cartilha já está no projeto como `docs/cartilha_enem_2026.pdf`; não 
 
 ## 5. Quando a etapa seguinte poderá começar
 
-A Etapa 3 — Autenticação só deve começar depois da aprovação jurídica mínima sobre menores, consentimento, retenção e operadores. A criação de tabela de usuários e a coleta de senha/email antes disso produziria um fluxo sem base jurídica aprovada.
+A Etapa 3 — Autenticação está **implementada** ([PRODUTO_ETAPA_3.md](./PRODUTO_ETAPA_3.md)), com idade mínima de 18 anos e sem fluxo parental. O código existe, mas **nenhum dado real deve ser coletado** antes de publicar os documentos legais (com data de vigência), escolher o provedor de e-mail/SMTP e concluir exportação e exclusão completas (P2).
 
 A Etapa 4 — Cartilha e avaliação oficial só deve começar depois da confirmação da URL oficial e do tratamento das regras em uma sessão exclusiva, conforme o handoff.
 

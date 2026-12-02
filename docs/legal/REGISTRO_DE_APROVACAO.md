@@ -26,14 +26,14 @@
 ## 3. Pendências técnicas e de operação
 
 - Definir a região de hospedagem e do banco e incluí-los na lista de operadores (ver P3 em [PENDENCIAS.md](../PENDENCIAS.md)).
-- Implementar a validação de idade no backend e os testes correspondentes.
+- ~~Implementar a validação de idade no backend e os testes correspondentes.~~ Feito na Etapa 3 (ver [PRODUTO_ETAPA_3.md](../PRODUTO_ETAPA_3.md)).
 - Implementar exportação, exclusão e expurgo antes da abertura pública.
 - Publicar os documentos com a data de vigência.
 
 ## 4. Condição para coletar dados reais
 
 - [ ] Documentos publicados no site, com data de vigência.
-- [ ] Validação de idade implementada e testada.
+- [x] Validação de idade implementada e testada (Etapa 3: servidor calcula a idade, recusa menores sem armazenar dados, guarda apenas contador agregado).
 - [ ] Exportação e exclusão implementadas.
 - [ ] Contratos com Anthropic, Mercado Pago, Vercel, Sentry e provedor de nuvem assinados.
 - [ ] Formulário Ajuda e Privacidade funcionando.

@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import Field, ValidationInfo, field_validator
+from pydantic import Field, SecretStr, ValidationInfo, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -14,6 +14,25 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"]
     )
+
+    frontend_base_url: str = "http://localhost:5173"
+    terms_version: str = "1.0"
+    privacy_version: str = "1.0"
+
+    session_cookie_name: str = "aprovaia_session"
+    session_cookie_domain: str | None = None
+    session_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    session_cookie_secure: bool | None = None
+    session_ttl_days: int = Field(default=14, ge=1, le=90)
+    rate_limit_enabled: bool = True
+
+    email_backend: Literal["console", "smtp"] = "console"
+    email_from: str = "Aprova.ia <nao-responda@localhost>"
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_starttls: bool = True
 
     model_config = SettingsConfigDict(
         env_file=(".env", "backend/.env"),
@@ -38,6 +57,29 @@ class Settings(BaseSettings):
         if environment in {"staging", "production"} and "*" in value:
             raise ValueError("CORS wildcard is not allowed in staging or production")
         return value
+
+    @property
+    def is_deployed(self) -> bool:
+        return self.environment in {"staging", "production"}
+
+    @property
+    def cookie_secure(self) -> bool:
+        if self.session_cookie_secure is not None:
+            return self.session_cookie_secure
+        return self.is_deployed
+
+    @model_validator(mode="after")
+    def validate_auth_settings(self) -> "Settings":
+        if self.session_cookie_samesite == "none" and not self.cookie_secure:
+            raise ValueError("SESSION_COOKIE_SAMESITE=none requires a secure cookie")
+        if self.is_deployed:
+            if not self.cookie_secure:
+                raise ValueError("Session cookie must be secure in staging or production")
+            if self.email_backend != "smtp" or not self.smtp_host:
+                raise ValueError("EMAIL_BACKEND=smtp with SMTP_HOST is required when deployed")
+            if not self.frontend_base_url.startswith("https://"):
+                raise ValueError("FRONTEND_BASE_URL must use https when deployed")
+        return self
 
 
 @lru_cache
