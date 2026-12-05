@@ -1,0 +1,344 @@
+{
+  "versao_regras": "enem-2026.1",
+  "fonte": {
+    "titulo": "A Redação do Enem 2026 — Cartilha do(a) Participante",
+    "orgao": "Inep/MEC — Diretoria de Avaliação da Educação Básica (DAEB)",
+    "publicacao": "Publicada on-line em setembro de 2026",
+    "arquivo": "docs/fontes/cartilha_enem_2026.pdf",
+    "sha256": "3782d967330ae9bdda83667cf7680834fd89107b1db2123bbd9707c6cdaf1413",
+    "url_download": "https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/cartilha_enem_2026.pdf",
+    "url_pagina": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/a-redacao-do-enem-2026-cartilha-do-a-participante",
+    "checksum_verificado_em": "2026-12-02",
+    "convencao_paginas": "pagina_pdf = numero no leitor de PDF; pagina_impressa = numero impresso no rodape (pagina_pdf - 2)",
+    "licenca": "Reproducao total ou parcial permitida desde que citada a fonte (p. 4 do PDF)."
+  },
+  "escala": {
+    "niveis": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200
+    ],
+    "nota_maxima_competencia": 200,
+    "nota_maxima_redacao": 1000,
+    "regra_nota_geral": "Soma das cinco competencias de um avaliador.",
+    "referencia": {
+      "pagina_pdf": 8,
+      "pagina_impressa": 6
+    }
+  },
+  "metodo_oficial_nao_reproduzido": {
+    "descricao": "A nota oficial e a media aritmetica das notas de, no minimo, duas pessoas graduadas em Letras ou Linguistica, avaliando de forma independente; ha terceira avaliacao e banca em caso de discrepancia (mais de 100 pontos no total ou mais de 80 em uma competencia). Esta plataforma produz uma unica avaliacao assistida por IA e NAO simula os dois avaliadores nem a discrepancia.",
+    "referencia": {
+      "pagina_pdf": "7-9",
+      "pagina_impressa": "5-7"
+    }
+  },
+  "competencias": [
+    {
+      "id": "C1",
+      "nome": "Competência I",
+      "titulo": "Demonstrar domínio da modalidade escrita formal da língua portuguesa",
+      "referencia": {
+        "pagina_pdf": "14-16",
+        "pagina_impressa": "12-14"
+      },
+      "aspectos": [
+        "Convenções da escrita: acentuação, ortografia, uso de hífen, emprego de letras maiúsculas e minúsculas e separação silábica (translineação).",
+        "Gramaticais: regência verbal e nominal, concordância verbal e nominal, tempos e modos verbais, pontuação, paralelismos sintático, morfológico e semântico, emprego de pronomes e crase.",
+        "Escolha de registro: adequação à modalidade escrita formal, isto é, ausência de registro informal e/ou de marcas de oralidade.",
+        "Escolha vocabular: emprego de vocabulário preciso, com palavras usadas em seu sentido correto e apropriadas ao contexto.",
+        "Estrutura sintática: períodos bem estruturados e completos; falhas típicas são períodos truncados, justaposição de palavras, ausência de termos ou excesso de palavras. Para a nota máxima espera-se complexidade nos períodos, com orações subordinadas e intercaladas. A frequência das falhas e o quanto prejudicam a compreensão definem o nível."
+      ],
+      "niveis": {
+        "200": "Demonstra excelente domínio da modalidade escrita formal da língua portuguesa e de escolha de registro. Desvios gramaticais ou de convenções da escrita serão aceitos somente como excepcionalidade e quando não caracterizarem reincidência.",
+        "160": "Demonstra bom domínio da modalidade escrita formal da língua portuguesa e de escolha de registro, com poucos desvios gramaticais e de convenções da escrita.",
+        "120": "Demonstra domínio mediano da modalidade escrita formal da língua portuguesa e de escolha de registro, com alguns desvios gramaticais e de convenções da escrita.",
+        "80": "Demonstra domínio insuficiente da modalidade escrita formal da língua portuguesa, com muitos desvios gramaticais, de escolha de registro e de convenções da escrita.",
+        "40": "Demonstra domínio precário da modalidade escrita formal da língua portuguesa, de forma sistemática, com diversificados e frequentes desvios gramaticais, de escolha de registro e de convenções da escrita.",
+        "0": "Demonstra desconhecimento da modalidade escrita formal da língua portuguesa."
+      },
+      "niveis_referencia": {
+        "pagina_pdf": 16,
+        "pagina_impressa": 14
+      }
+    },
+    {
+      "id": "C2",
+      "nome": "Competência II",
+      "titulo": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema dentro dos limites estruturais do texto dissertativo-argumentativo em prosa",
+      "referencia": {
+        "pagina_pdf": "16-29",
+        "pagina_impressa": "14-27"
+      },
+      "aspectos": [
+        "Atendimento ao recorte temático da proposta: abordar todos os elementos da frase temática; abordagem parcial é tangenciamento; desenvolver outro tema é fuga.",
+        "Texto dissertativo-argumentativo: assume claramente um ponto de vista e o defende com argumentos (não é mera exposição), com proposição, argumentação e conclusão.",
+        "Repertório sociocultural: informação, fato, citação ou experiência vivida relacionada ao tema que contribui como argumento. Deve ser legítimo, pertinente ao tema e produtivo (articulado à defesa do ponto de vista).",
+        "Repertório de bolso: referência pronta, decorada e genérica, sem conexão genuína com o tema, tem baixa produtividade e pode prejudicar a nota.",
+        "Cópia de trechos dos textos motivadores é avaliada negativamente; deve-se ir além das ideias dos textos motivadores.",
+        "Muitas características de outro tipo textual em meio a texto predominantemente dissertativo-argumentativo são penalizadas na Competência II."
+      ],
+      "niveis": {
+        "200": "Desenvolve o tema por meio de argumentação consistente, a partir de um repertório sociocultural produtivo, e apresenta excelente domínio do texto dissertativo-argumentativo.",
+        "160": "Desenvolve o tema por meio de argumentação consistente e apresenta bom domínio do texto dissertativo-argumentativo, com proposição, argumentação e conclusão.",
+        "120": "Desenvolve o tema por meio de argumentação previsível e apresenta domínio mediano do texto dissertativo-argumentativo, com proposição, argumentação e conclusão.",
+        "80": "Desenvolve o tema recorrendo à cópia de trechos dos textos motivadores ou apresenta domínio insuficiente do texto dissertativo-argumentativo, não atendendo à estrutura com proposição, argumentação e conclusão.",
+        "40": "Apresenta o assunto, tangenciando o tema, ou demonstra domínio precário do texto dissertativo-argumentativo, com traços constantes de outros tipos textuais.",
+        "0": "Fuga ao tema/não atendimento à estrutura dissertativo-argumentativa. Nestes casos a redação recebe nota 0 (zero) e é anulada."
+      },
+      "niveis_referencia": {
+        "pagina_pdf": 29,
+        "pagina_impressa": 27
+      }
+    },
+    {
+      "id": "C3",
+      "nome": "Competência III",
+      "titulo": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista",
+      "referencia": {
+        "pagina_pdf": "30-33",
+        "pagina_impressa": "28-31"
+      },
+      "aspectos": [
+        "Inteligibilidade do texto: coerência e plausibilidade entre as ideias, alicerçadas em um projeto de texto (planejamento perceptível pela organização estratégica dos argumentos).",
+        "Seleção de argumentos pertinentes à defesa do ponto de vista; evitar informações irrelevantes, repetidas ou soltas.",
+        "Relação de sentido entre as partes e progressão adequada, sem repetições desnecessárias ou saltos temáticos.",
+        "Desenvolvimento dos argumentos: explicitação, explicação ou exemplificação (exemplos, definições, comparações, analogias, estatísticas) sem lacunas de sentido para o leitor.",
+        "Autoria: indícios de autoria ou autoria configurada, em oposição a ideias limitadas aos textos motivadores."
+      ],
+      "niveis": {
+        "200": "Apresenta informações, fatos e opiniões relacionados ao tema proposto, de forma consistente e organizada, configurando autoria, em defesa de um ponto de vista.",
+        "160": "Apresenta informações, fatos e opiniões relacionados ao tema, de forma organizada, com indícios de autoria, em defesa de um ponto de vista.",
+        "120": "Apresenta informações, fatos e opiniões relacionados ao tema, limitados aos argumentos dos textos motivadores e pouco organizados, em defesa de um ponto de vista.",
+        "80": "Apresenta informações, fatos e opiniões relacionados ao tema, mas desorganizados ou contraditórios e limitados aos argumentos dos textos motivadores, em defesa de um ponto de vista.",
+        "40": "Apresenta informações, fatos e opiniões pouco relacionados ao tema ou incoerentes e sem defesa de um ponto de vista.",
+        "0": "Apresenta informações, fatos e opiniões não relacionados ao tema e sem defesa de um ponto de vista."
+      },
+      "niveis_referencia": {
+        "pagina_pdf": 33,
+        "pagina_impressa": 31
+      }
+    },
+    {
+      "id": "C4",
+      "nome": "Competência IV",
+      "titulo": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação",
+      "referencia": {
+        "pagina_pdf": "33-36",
+        "pagina_impressa": "31-34"
+      },
+      "aspectos": [
+        "Coesão na superfície textual (a Competência III avalia a estrutura mais profunda): recursos que encadeiam orações, períodos e parágrafos.",
+        "Operadores argumentativos e conectivos que estabeleçam a relação lógica pretendida (igualdade, adversidade, causa, consequência, conclusão etc.).",
+        "Estruturação dos parágrafos, com articulação explícita entre eles, e dos períodos, normalmente complexos.",
+        "Referenciação: retomada de elementos por pronomes, advérbios, artigos, sinônimos, hipônimos, hiperônimos, expressões resumitivas, elipse.",
+        "Evitar: ausência de articulação, ausência de paragrafação, conectores que não estabelecem relação lógica, repetição ou substituição inadequada de palavras.",
+        "Não basta haver muitos conectivos: uso artificial ou excessivo não indica boa coesão; é preciso que estabeleçam relações lógicas adequadas."
+      ],
+      "niveis": {
+        "200": "Articula bem as partes do texto e apresenta repertório diversificado de recursos coesivos.",
+        "160": "Articula as partes do texto, com poucas inadequações, e apresenta repertório diversificado de recursos coesivos.",
+        "120": "Articula as partes do texto, de forma mediana, com inadequações, e apresenta repertório pouco diversificado de recursos coesivos.",
+        "80": "Articula as partes do texto, de forma insuficiente, com muitas inadequações, e apresenta repertório limitado de recursos coesivos.",
+        "40": "Articula as partes do texto de forma precária.",
+        "0": "Não articula as informações."
+      },
+      "niveis_referencia": {
+        "pagina_pdf": 36,
+        "pagina_impressa": 34
+      }
+    },
+    {
+      "id": "C5",
+      "nome": "Competência V",
+      "titulo": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos",
+      "referencia": {
+        "pagina_pdf": "37-40",
+        "pagina_impressa": "35-38"
+      },
+      "aspectos": [
+        "Proposta explícita de ação que enfrente o problema discutido, relacionada ao tema e articulada ao projeto de texto e aos argumentos.",
+        "Elementos de uma proposta bem elaborada: ação, agente social competente (individual, familiar, comunitário, social, político, governamental), meio ou modo de execução, efeito ou finalidade e algum detalhamento adicional.",
+        "Proposta não é constatação: apenas constatar a falta de ação (\"faltam investimentos em x\") não configura proposta; evitar propostas vagas, genéricas, incompatíveis com a discussão ou estruturas condicionais que não deixem certo que se propõe uma intervenção (\"se x for feito, o resultado poderá ser y\").",
+        "Respeito aos direitos humanos: defesa de tortura, mutilação, execução sumária, \"justiça com as próprias mãos\", incitação à violência motivada por raça, etnia, gênero, credo, opinião política, condição física, origem geográfica ou socioeconômica e discurso de ódio contra grupos sociais são sempre desrespeito aos direitos humanos."
+      ],
+      "niveis": {
+        "200": "Elabora muito bem proposta de intervenção, detalhada, relacionada ao tema e articulada à discussão desenvolvida no texto.",
+        "160": "Elabora bem proposta de intervenção relacionada ao tema e articulada à discussão desenvolvida no texto.",
+        "120": "Elabora, de forma mediana, proposta de intervenção relacionada ao tema e articulada à discussão desenvolvida no texto.",
+        "80": "Elabora, de forma insuficiente, proposta de intervenção relacionada ao tema, ou não articulada com a discussão desenvolvida no texto.",
+        "40": "Apresenta proposta de intervenção vaga, precária ou relacionada apenas ao assunto.",
+        "0": "Não apresenta proposta de intervenção ou apresenta proposta não relacionada ao tema ou ao assunto."
+      },
+      "niveis_referencia": {
+        "pagina_pdf": 40,
+        "pagina_impressa": 38
+      }
+    }
+  ],
+  "penalizacoes": [
+    {
+      "id": "P_TANGENCIAMENTO",
+      "descricao": "Tangenciamento ao tema (abordagem parcial baseada somente no assunto mais amplo) limita a 40 pontos as Competências II, III e V.",
+      "competencias_limitadas": [
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "teto": 40,
+      "referencia": {
+        "pagina_pdf": "27, 40",
+        "pagina_impressa": "25, 38"
+      }
+    },
+    {
+      "id": "P_DIREITOS_HUMANOS",
+      "descricao": "Proposta de intervenção que desrespeite os direitos humanos recebe nota 0 na Competência V.",
+      "competencias_zeradas": [
+        "C5"
+      ],
+      "referencia": {
+        "pagina_pdf": "39-40",
+        "pagina_impressa": "37-38"
+      }
+    }
+  ],
+  "anulacao": {
+    "descricao": "Redação com qualquer um destes motivos recebe nota 0 e não é avaliada em nenhuma competência.",
+    "referencia": {
+      "pagina_pdf": "9-11, 28-29",
+      "pagina_impressa": "7-9, 26-27"
+    },
+    "criterios": [
+      {
+        "id": "fuga_total_tema",
+        "descricao": "Fuga total ao tema: nem o assunto mais amplo nem o tema específico proposto são desenvolvidos.",
+        "deteccao": "modelo",
+        "referencia": {
+          "pagina_pdf": "9, 27",
+          "pagina_impressa": "7, 25"
+        }
+      },
+      {
+        "id": "nao_dissertativo_argumentativo",
+        "descricao": "Não obediência ao tipo dissertativo-argumentativo: predominância de características de outro tipo textual (narrativo, descritivo, poema, depoimento pessoal etc.).",
+        "deteccao": "modelo",
+        "referencia": {
+          "pagina_pdf": "9, 28",
+          "pagina_impressa": "7, 26"
+        }
+      },
+      {
+        "id": "em_branco",
+        "descricao": "Ausência de texto escrito (\"Em Branco\").",
+        "deteccao": "regra",
+        "referencia": {
+          "pagina_pdf": 9,
+          "pagina_impressa": 7
+        }
+      },
+      {
+        "id": "texto_insuficiente",
+        "descricao": "Extensão de até 7 linhas manuscritas, qualquer que seja o conteúdo (\"Texto insuficiente\"). Trechos copiados do caderno de prova não contam. APROXIMAÇÃO: o texto digitado não tem linhas; ver heuristicas_texto_digitado.",
+        "deteccao": "regra_aproximada",
+        "referencia": {
+          "pagina_pdf": "9-10",
+          "pagina_impressa": "7-8"
+        }
+      },
+      {
+        "id": "improperios",
+        "descricao": "Impropérios e outras formas propositais de anulação (\"Anulada\").",
+        "deteccao": "modelo",
+        "referencia": {
+          "pagina_pdf": 9,
+          "pagina_impressa": 7
+        }
+      },
+      {
+        "id": "parte_desconectada",
+        "descricao": "Parte deliberadamente desconectada do tema: reflexões sobre o próprio processo de escrita, a prova ou o desempenho; bilhetes à banca; mensagens políticas ou de protesto, orações, mensagens religiosas, trechos de música, hino ou poema desarticulados da argumentação. Mensagem de protesto articulada à argumentação NÃO é parte desconectada: é preciso inserção proposital, pontual e desarticulada.",
+        "deteccao": "modelo",
+        "referencia": {
+          "pagina_pdf": "9-11",
+          "pagina_impressa": "7-9"
+        }
+      },
+      {
+        "id": "identificacao",
+        "descricao": "Nome, assinatura, rubrica ou qualquer outra forma de identificação fora do espaço destinado a isso (\"Anulada\").",
+        "deteccao": "modelo",
+        "referencia": {
+          "pagina_pdf": "9-10",
+          "pagina_impressa": "7-8"
+        }
+      },
+      {
+        "id": "lingua_estrangeira",
+        "descricao": "Texto escrito predominantemente ou integralmente em língua estrangeira. APROXIMAÇÃO: detecção por comparação de palavras funcionais (inglês/espanhol x português).",
+        "deteccao": "regra_aproximada",
+        "referencia": {
+          "pagina_pdf": 10,
+          "pagina_impressa": 8
+        }
+      }
+    ],
+    "nao_aplicaveis_a_texto_digitado": [
+      {
+        "id": "desenhos",
+        "descricao": "Desenhos e sinais gráficos sem função evidente (inclusive no título)."
+      },
+      {
+        "id": "ilegivel",
+        "descricao": "Texto ilegível que impossibilite a leitura por dois avaliadores. Será tratado no pipeline de OCR (Etapa 6)."
+      }
+    ],
+    "copia": {
+      "descricao": "Trechos copiados da Prova de Redação/Caderno de Questões são desconsiderados na contagem de linhas; a recorrência de cópia rebaixa a Competência II (nível 80) e, se restar texto próprio insuficiente, a redação é anulada.",
+      "referencia": {
+        "pagina_pdf": "10, 17, 29",
+        "pagina_impressa": "8, 15, 27"
+      }
+    },
+    "titulo": {
+      "descricao": "O título é opcional, conta como linha escrita, não é avaliado nas competências e só pode causar anulação se apresentar característica de anulação.",
+      "referencia": {
+        "pagina_pdf": 11,
+        "pagina_impressa": 9
+      }
+    }
+  },
+  "fora_do_escopo": [
+    {
+      "descricao": "Avaliação de participantes com atendimento especializado aprovado (surdos ou com deficiência auditiva, dislexia, TEA) segue critérios próprios; esta plataforma não os aplica.",
+      "referencia": {
+        "pagina_pdf": "11-12",
+        "pagina_impressa": "9-10"
+      }
+    },
+    {
+      "descricao": "A cartilha apresenta redações comentadas, mas SEM notas numéricas por competência; elas não servem como gabarito numérico.",
+      "referencia": {
+        "pagina_pdf": "43-75",
+        "pagina_impressa": "41-73"
+      }
+    }
+  ],
+  "heuristicas_texto_digitado": {
+    "aviso": "Aproximações próprias, NÃO previstas na cartilha, necessárias porque a entrada é texto digitado. São versionadas junto com as regras. Foram escolhidas para evitar falsa anulação (preferem deixar passar a anular).",
+    "minimo_palavras_texto_insuficiente": 50,
+    "justificativa_minimo": "7 linhas x cerca de 7 palavras por linha, abaixo da densidade manuscrita típica, para reduzir falsas anulações.",
+    "alerta_texto_curto_palavras": 100,
+    "copia_janela_palavras": 8,
+    "limites_entrada": {
+      "max_caracteres_redacao": 10000,
+      "max_caracteres_tema": 300,
+      "max_caracteres_textos_motivadores": 8000
+    },
+    "estrangeiro_regra": "Texto com 30+ palavras é considerado predominantemente em língua estrangeira somente se as palavras funcionais de inglês ou espanhol forem MAIS frequentes que as de português (comparação de listas de stopwords). Cobre inglês e espanhol; outros idiomas costumam cair em 'texto insuficiente' ou nas competências.",
+    "estrangeiro_minimo_palavras": 30
+  }
+}
