@@ -3,7 +3,7 @@
 .auth-card { max-width: 440px; }
 .account-stack { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 1.5rem; }
 .account-email { text-align: center; color: var(--ebony); margin: -1rem 0 1.5rem; word-break: break-all; }
-.account-heading { font-family: 'Rethink Sans', sans-serif; color: var(--oxford-blue); margin-bottom: 1rem; }
+.account-heading { font-family: var(--font-sans); color: var(--oxford-blue); margin-bottom: 1rem; }
 .auth-error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.95rem; margin: 0; }
 .auth-info { color: #05603a; background: #ecfdf3; border: 1px solid #abefc6; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.95rem; margin: 0; }
 .auth-warning { background: #fffaeb; border: 1px solid #fedf89; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
