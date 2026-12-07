@@ -34,6 +34,15 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     smtp_starttls: bool = True
 
+    grading_provider: Literal["disabled", "groq"] = "disabled"
+    groq_api_key: SecretStr | None = None
+    grading_model: str = "openai/gpt-oss-20b"
+    grading_max_workers: int = Field(default=5, ge=1, le=5)
+    grading_limit_per_hour: int = Field(default=5, ge=1)
+    grading_limit_per_day: int = Field(default=20, ge=1)
+    grading_price_input_per_mtok: float | None = Field(default=None, ge=0)
+    grading_price_output_per_mtok: float | None = Field(default=None, ge=0)
+
     model_config = SettingsConfigDict(
         env_file=(".env", "backend/.env"),
         env_file_encoding="utf-8",
@@ -67,6 +76,12 @@ class Settings(BaseSettings):
         if self.session_cookie_secure is not None:
             return self.session_cookie_secure
         return self.is_deployed
+
+    @model_validator(mode="after")
+    def validate_grading_settings(self) -> "Settings":
+        if self.grading_provider == "groq" and not self.groq_api_key:
+            raise ValueError("GROQ_API_KEY is required when GRADING_PROVIDER=groq")
+        return self
 
     @model_validator(mode="after")
     def validate_auth_settings(self) -> "Settings":
