@@ -1,69 +1,52 @@
-# React + TypeScript + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface do Aprova.ia em React, TypeScript e Vite. Consome a API FastAPI do [backend](../backend/README.md).
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js 20.19+
 
-## Expanding the ESLint configuration
+## Execução
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+A aplicação fica disponível em `http://localhost:5173`, com recarregamento automático.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Configuração
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variável       | Finalidade                                                     |
+| -------------- | -------------------------------------------------------------- |
+| `VITE_API_URL` | URL base da API. Padrão: `http://localhost:8000`.              |
+
+Para outro endereço, copie `.env.example` para `.env` e ajuste o valor.
+
+## Scripts
+
+| Comando           | Função                                                       |
+| ----------------- | ------------------------------------------------------------ |
+| `npm run dev`     | Servidor de desenvolvimento.                                 |
+| `npm run build`   | Checagem de tipos (`tsc -b`) e build de produção em `dist/`. |
+| `npm run preview` | Serve localmente o build gerado.                             |
+| `npm run lint`    | ESLint.                                                      |
+
+## Estrutura
+
 ```
+src/
+├── pages/        # Telas por rota (início, planos, questões, RedaCoach, conta)
+│   └── auth/     # Cadastro, login, verificação de e-mail e recuperação de senha
+├── components/   # Cabeçalho, rodapé e chat
+├── auth/         # Sessão do usuário e proteção de rotas (RequireAuth)
+├── lib/api.ts    # Cliente HTTP da API
+└── styles/       # Estilos globais e de autenticação
+```
+
+## Autenticação
+
+A sessão fica em cookie `HttpOnly` definido pela API. Todas as chamadas usam `credentials: 'include'` (em `src/lib/api.ts`), então o navegador envia o cookie automaticamente. O frontend nunca lê nem armazena o token.
+
+Para que o cookie funcione entre origens, a API precisa aceitar a origem do frontend em `CORS_ORIGINS`. Detalhes em [backend/README.md](../backend/README.md).

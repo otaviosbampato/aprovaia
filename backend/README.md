@@ -1,6 +1,6 @@
 # Backend
 
-API FastAPI do Aprova.ia. Inclui infraestrutura (Etapa 2) e autenticação (Etapa 3). Checkout, upload e correção de redações permanecem fora do escopo.
+API FastAPI do Aprova.ia: autenticação, gestão de usuários e pipeline de correção de redações.
 
 ## Configuração local
 
@@ -86,15 +86,11 @@ pytest -q
 | `RATE_LIMIT_ENABLED` | Liga/desliga limites de tentativas. |
 | `EMAIL_BACKEND` / `EMAIL_FROM` | `console` (dev/test) ou `smtp`. |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` / `SMTP_STARTTLS` | Servidor SMTP (qualquer provedor). |
-| `GRADING_PROVIDER` / `GRADING_MODEL` | Provedor de IA da correção. Hoje só `disabled` existe (o endpoint responde 503). |
+| `GRADING_PROVIDER` / `GRADING_MODEL` | Provedor de IA da correção: `disabled` (padrão, o endpoint responde 503) ou `groq` (exige `GROQ_API_KEY`). |
 | `GRADING_MAX_WORKERS` | Chamadas de competência em paralelo (1–5). |
 | `GRADING_LIMIT_PER_HOUR` / `GRADING_LIMIT_PER_DAY` | Correções por usuário (padrão 5/h e 20/dia, por processo). |
 | `GRADING_PRICE_INPUT_PER_MTOK` / `GRADING_PRICE_OUTPUT_PER_MTOK` | Preços em USD por milhão de tokens, só para estimar custo. |
 
-## Correção (Etapa 4)
+## Correção
 
-O pacote `app/grading/` contém as regras versionadas da cartilha (`data/cartilha_enem_2026.json`), o pipeline (adequação → anulação → 5 competências → verificação cruzada → agregação) e a avaliação offline (`python -m app.grading.evaluation`; veja `evaluation/README.md`). `POST /corrections` e `GET /corrections/status` exigem usuário verificado. Sem cliente de IA configurado (decisão P5), a resposta é 503. Detalhes em [docs/PRODUTO_ETAPA_4.md](../docs/PRODUTO_ETAPA_4.md).
-
-## Pendências
-
-Ainda não existem planos, assinaturas, checkout nem upload; dependem das etapas posteriores do handoff e das decisões jurídicas/comerciais. Pendências específicas da autenticação estão em [docs/PRODUTO_ETAPA_3.md](../docs/PRODUTO_ETAPA_3.md).
+O pacote `app/grading/` contém as regras versionadas da cartilha (`data/cartilha_enem_2026.json`), o pipeline (adequação → anulação → 5 competências → verificação cruzada → agregação) e a avaliação offline (`python -m app.grading.evaluation`; veja `evaluation/README.md`). `POST /corrections` e `GET /corrections/status` exigem usuário verificado. Sem provedor de IA configurado, a resposta é 503. Detalhes em [docs/PRODUTO_ETAPA_4.md](../docs/PRODUTO_ETAPA_4.md).

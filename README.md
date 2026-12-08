@@ -26,15 +26,6 @@ O projeto também inclui autenticação completa (verificação de e-mail, recup
 | Upload de PDF, DOCX ou imagem                                         | Não implementado                 |
 | Histórico de redações e dashboard                                     | Não implementado                 |
 
-### Próximos focos
-
-- Ativar um provedor de IA e medir a acurácia da correção por competência.
-- Histórico de redações e painel do estudante.
-- Upload e OCR de redações.
-- Billing com limites por plano.
-- Banco de questões com fonte licenciada.
-- Conformidade com a LGPD (documentos em [docs/legal](docs/legal)).
-
 ## Tecnologias
 
 ### Frontend
@@ -126,7 +117,8 @@ npm run build
 ## Documentação
 
 - [Backend](backend/README.md): rotas, variáveis e pipeline de correção.
-- [Etapas do produto](docs/) e [pendências](docs/PENDENCIAS.md).
+- [Frontend](frontend/README.md): scripts, configuração e estrutura da interface.
+- [Etapas do produto](docs/): documentos de cada etapa de desenvolvimento.
 - [Documentos legais](docs/legal): termos, privacidade e política para menores.
 
 ## Autoria
