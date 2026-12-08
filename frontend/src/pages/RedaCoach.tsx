@@ -1,173 +1,251 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { api, ApiError, errorMessage } from '../lib/api';
 
+interface Evidencia { trecho: string; comentario: string }
+interface Ajuste { regra: string; de: number; para: number; motivo: string }
 interface Competencia {
-  nota:number;
-  feedback:string;
-  pontos_fortes:string;
-  pontos_fracos:string;
-  sugestoes:string;
+  id: string;
+  nome: string;
+  nota: number;
+  justificativa: string;
+  evidencias: Evidencia[];
+  pontos_fortes: string[];
+  melhorias: string[];
+  confianca: 'baixa' | 'media' | 'alta';
+  ajustes: Ajuste[];
 }
-
-interface AnalysisResult {
-  overall:number;
-  competencias: Record<string, Competencia>;
-  observacoes:string;
-  tempo:number;
+interface Anulacao { criterio: string; descricao: string; evidencia: string; origem: 'regra' | 'modelo' }
+interface Versoes {
+  regras: string;
+  cartilha_sha256: string;
+  pipeline: string;
+  configuracao: string;
+  provedor: string;
+  modelo: string;
 }
+interface Resultado {
+  status: 'avaliada' | 'anulada';
+  nota_geral: number;
+  competencias: Competencia[];
+  anulacao: Anulacao | null;
+  alertas: string[];
+  revisao_recomendada: boolean;
+  aviso: string;
+  versoes: Versoes;
+  uso: { latencia_ms: number };
+}
+interface Status { disponivel: boolean; versao_regras: string }
 
-const competencyTitles=[
-  'Demonstra domínio da modalidade escrita formal da língua portuguesa',
-  'Compreende a proposta de redação e aplica conceitos das várias áreas de conhecimento',
-  'Seleciona, relaciona, organiza e interpreta informações, fatos, opiniões e argumentos',
-  'Demonstra conhecimento dos mecanismos linguísticos necessários para a construção da argumentação',
-  'Elabora proposta de intervenção para o problema abordado'
-];
+const MIN_WORDS = 50;
+const MAX_ESSAY = 10000;
+const MAX_THEME = 300;
+const MAX_MOTIVATORS = 8000;
+
+const countWords = (text: string) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 
 const RedaCoach: React.FC = () => {
-  const [method,setMethod]=useState<'text'|'file'>('text');
-  const [essay,setEssay]=useState('');
-  const [theme,setTheme]=useState('');
-  const [wordCount,setWordCount]=useState(0);
-  const [analyzing,setAnalyzing]=useState(false);
-  const [result,setResult]=useState<AnalysisResult|null>(null);
-  const [error,setError]=useState<string>('');
-  const fileInput=useRef<HTMLInputElement|null>(null);
-  const [fileInfo,setFileInfo]=useState<File|null>(null);
+  const [essay, setEssay] = useState('');
+  const [theme, setTheme] = useState('');
+  const [motivators, setMotivators] = useState('');
+  const [analyzing, setAnalyzing] = useState(false);
+  const [result, setResult] = useState<Resultado | null>(null);
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState<Status | null>(null);
+  const wordCount = useMemo(() => countWords(essay), [essay]);
 
-  useEffect(()=>{ setWordCount(essay.trim()? essay.trim().split(/\s+/).length:0); },[essay]);
+  useEffect(() => {
+    let active = true;
+    api<Status>('/corrections/status')
+      .then((data) => { if (active) setStatus(data); })
+      .catch(() => { if (active) setStatus({ disponivel: false, versao_regras: '' }); });
+    return () => { active = false; };
+  }, []);
 
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+  const unavailable = status !== null && !status.disponivel;
 
-  const analyze=async()=>{
+  const analyze = async () => {
     setError('');
-    if(method==='text'){
-      if(!essay.trim()) { setError('Por favor, digite sua redação.'); return; }
-      if(essay.trim().split(/\s+/).length < 50) { setError('Sua redação deve ter pelo menos 50 palavras.'); return; }
-      if(!theme.trim()) { setError('Informe o tema.'); return; }
-    }
+    if (!essay.trim()) { setError('Digite sua redação.'); return; }
+    if (theme.trim().length < 3) { setError('Informe o tema da redação.'); return; }
+    if (essay.length > MAX_ESSAY) { setError(`A redação deve ter no máximo ${MAX_ESSAY} caracteres.`); return; }
+    setAnalyzing(true);
     try {
-      setAnalyzing(true);
-      const resp = await fetch(`${API_URL}/corrigir-redacao`, {
+      const data = await api<Resultado>('/corrections', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ texto: essay, tema: theme })
+        body: { texto: essay, tema: theme, textos_motivadores: motivators },
       });
-      if(!resp.ok){
-        const detail = await resp.json().catch(()=>({detail:'Erro desconhecido'}));
-        throw new Error(detail.detail || 'Erro ao corrigir a redação');
+      setResult(data);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'grading_unavailable') {
+        setStatus({ disponivel: false, versao_regras: status?.versao_regras ?? '' });
       }
-      const data = await resp.json();
-      const r:AnalysisResult = {
-        overall: data.nota_geral,
-        competencias: data.competencias,
-        observacoes: data.observacoes_gerais,
-        tempo: data.tempo_processamento
-      };
-      setResult(r);
-    } catch(e){
-      const message = e instanceof Error ? e.message : 'Falha ao processar';
-      setError(message);
+      setError(errorMessage(e));
     } finally {
       setAnalyzing(false);
     }
   };
 
+  const reset = () => { setResult(null); setEssay(''); setTheme(''); setMotivators(''); setError(''); };
+
   return (
     <main className="main-content">
       <section className="redacoach-hero">
-        <div className="section-container"><div className="hero-content"><div className="hero-icon"><i className="fas fa-edit"/></div><h1 className="hero-title">RedaCoach</h1><p className="hero-subtitle">Correção automática de redações com feedback detalhado e notas por competência do ENEM</p><div className="hero-features"><div className="hero-feature"><i className="fas fa-chart-line"/><span>Avaliação por Competências</span></div><div className="hero-feature"><i className="fas fa-lightbulb"/><span>Feedback Inteligente</span></div><div className="hero-feature"><i className="fas fa-target"/><span>Sugestões de Melhoria</span></div></div></div></div>
-      </section>
-      <section className="upload-section">
         <div className="section-container">
-          <h2 className="section-title"><i className="fas fa-cloud-upload-alt"/> Envie sua Redação</h2>
-          <div className="upload-container">
-            <div className="upload-methods">
-              <div className={`upload-method ${method==='text'?'active':''}`} data-method="text">
-                <div className="method-header"><i className="fas fa-keyboard"/><h3>Escrever Texto</h3><p>Digite ou cole sua redação diretamente</p></div>
-                <div className="text-input-container">
-                  <div className="essay-info">
-                    <div className="essay-theme"><label htmlFor="essayTheme">Tema da Redação:</label><input id="essayTheme" className="theme-input" value={theme} onChange={e=>setTheme(e.target.value)} placeholder="Ex: A importância da educação no Brasil"/></div>
-                    <div className="word-count"><span id="wordCount">{wordCount}</span> palavras</div>
-                  </div>
-                  <textarea id="essayText" className="essay-textarea" value={essay} onChange={e=>setEssay(e.target.value)} placeholder="Digite sua redação aqui... (mínimo 200 palavras)" rows={15}></textarea>
-                  <div className="input-actions">
-                    <button type="button" className="btn-secondary" onClick={()=>{ if(confirm('Limpar texto?')){ setEssay(''); setTheme(''); }}}><i className="fas fa-eraser"/> Limpar</button>
-                    <button type="button" className="btn-primary" disabled={analyzing} onClick={analyze}><i className="fas fa-search"/> {analyzing? 'Analisando...':'Analisar Redação'}</button>
-                  </div>
-                </div>
-              </div>
-              <div className={`upload-method ${method==='file'?'active':''}`} data-method="file">
-                <div className="method-header"><i className="fas fa-file-upload"/><h3>Enviar Arquivo</h3><p>Faça upload de um arquivo PDF, DOC ou imagem</p></div>
-                <div className="file-upload-container">
-                  {!fileInfo && (
-                    <div className="file-drop-zone" onClick={()=>fileInput.current?.click()}>
-                      <div className="drop-zone-content"><i className="fas fa-cloud-upload-alt"/><h4>Arraste e solte seu arquivo aqui</h4><p>ou clique para selecionar</p><div className="supported-formats"><span>Formatos suportados: PDF, DOC, DOCX, JPG, PNG</span></div></div>
-                      <input ref={fileInput} type="file" hidden onChange={e=>{ if(e.target.files?.[0]) setFileInfo(e.target.files[0]); }}/>
-                    </div>
-                  )}
-                  {fileInfo && (
-                    <>
-                      <div className="file-info"><div className="file-details"><i className="fas fa-file"/><div><span className="file-name">{fileInfo.name}</span><span className="file-size">{(fileInfo.size/1024).toFixed(1)} KB</span></div></div><button className="remove-file" onClick={()=>setFileInfo(null)}><i className="fas fa-times"/></button></div>
-                      <div className="file-actions"><button className="btn-secondary" onClick={()=>fileInput.current?.click()}><i className="fas fa-exchange-alt"/> Trocar Arquivo</button><button className="btn-primary" disabled={analyzing} onClick={analyze}><i className="fas fa-search"/> {analyzing? 'Processando...':'Analisar Arquivo'}</button></div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-            <div className="method-toggle">
-              <button className={`toggle-btn ${method==='text'?'active':''}`} onClick={()=>setMethod('text')}><i className="fas fa-keyboard"/> Texto</button>
-              <button className={`toggle-btn ${method==='file'?'active':''}`} onClick={()=>setMethod('file')}><i className="fas fa-file"/> Arquivo</button>
-            </div>
+          <div className="hero-content">
+            <div className="hero-icon"><i className="fas fa-edit" /></div>
+            <h1 className="hero-title">RedaCoach</h1>
+            <p className="hero-subtitle">Segunda opinião automatizada para sua redação, organizada pelas cinco competências da cartilha do ENEM</p>
           </div>
         </div>
       </section>
+
+      <section className="upload-section">
+        <div className="section-container">
+          <h2 className="section-title"><i className="fas fa-keyboard" /> Escreva sua Redação</h2>
+          {unavailable && (
+            <div role="status" style={{ background: '#fff6e0', color: '#6b4a00', padding: '12px 16px', borderRadius: 8, fontSize: 14, marginBottom: 16 }}>
+              A correção automática está temporariamente indisponível. Você ainda pode preparar seu texto, mas não será possível enviá-lo agora.
+            </div>
+          )}
+          <div className="upload-container">
+            <div className="upload-methods">
+              <div className="upload-method active">
+                <div className="text-input-container">
+                  <div className="essay-info">
+                    <div className="essay-theme">
+                      <label htmlFor="essayTheme">Tema da Redação:</label>
+                      <input id="essayTheme" className="theme-input" value={theme} maxLength={MAX_THEME} onChange={(e) => setTheme(e.target.value)} placeholder="Ex.: Desafios para a valorização de comunidades tradicionais no Brasil" />
+                    </div>
+                    <div className="word-count"><span id="wordCount">{wordCount}</span> palavras</div>
+                  </div>
+                  <label htmlFor="essayMotivators" style={{ display: 'block', margin: '12px 0 4px' }}>Textos motivadores (opcional, mas melhora a avaliação do tema):</label>
+                  <textarea id="essayMotivators" className="essay-textarea" value={motivators} maxLength={MAX_MOTIVATORS} onChange={(e) => setMotivators(e.target.value)} placeholder="Cole aqui os textos motivadores da proposta" rows={5} />
+                  <label htmlFor="essayText" style={{ display: 'block', margin: '12px 0 4px' }}>Sua redação:</label>
+                  <textarea id="essayText" className="essay-textarea" value={essay} maxLength={MAX_ESSAY} onChange={(e) => setEssay(e.target.value)} placeholder={`Digite ou cole sua redação aqui (mínimo ${MIN_WORDS} palavras, máximo ${MAX_ESSAY} caracteres)`} rows={15} />
+                  <p style={{ fontSize: 12, opacity: 0.7 }}>
+                    Não inclua nome, endereço ou outros dados pessoais no texto. A redação é enviada a um provedor de IA para ser corrigida.
+                  </p>
+                  <div className="input-actions">
+                    <button type="button" className="btn-secondary" disabled={analyzing} onClick={() => { if (window.confirm('Limpar o texto?')) reset(); }}>
+                      <i className="fas fa-eraser" /> Limpar
+                    </button>
+                    <button type="button" className="btn-primary" disabled={analyzing || unavailable} onClick={analyze}>
+                      <i className="fas fa-search" /> {analyzing ? 'Analisando... (pode levar um minuto)' : 'Analisar Redação'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p style={{ fontSize: 13, opacity: 0.8, marginTop: 12 }}>
+              O envio de arquivos (PDF, DOCX e imagem) ainda não está disponível.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {error && (
-        <div className="section-container" style={{marginTop:'1rem'}}>
-          <div style={{background:'var(--error-bg, #ffe5e5)', color:'var(--error-fg, #900)', padding:'12px 16px', borderRadius:8, fontSize:14}}>
+        <div className="section-container" style={{ marginTop: '1rem' }}>
+          <div role="alert" style={{ background: '#ffe5e5', color: '#900', padding: '12px 16px', borderRadius: 8, fontSize: 14 }}>
             <strong>Erro:</strong> {error}
           </div>
         </div>
       )}
+
       {result && (
         <section className="results-section" id="resultsSection">
           <div className="section-container">
-            <h2 className="section-title"><i className="fas fa-chart-bar"/> Resultado da Análise</h2>
+            <h2 className="section-title"><i className="fas fa-chart-bar" /> Resultado da Análise</h2>
             <div className="results-container">
-              <div className="overall-score">
-                <div className="score-circle" style={{background:`conic-gradient(var(--lime) ${(result.overall/1000)*360}deg, var(--seashell-light) 0deg)`}}>
-                  <div className="score-value">{result.overall}</div>
-                  <div className="score-max">/1000</div>
+              <div className="detailed-feedback"><div className="feedback-content"><p><strong>{result.aviso}</strong></p></div></div>
+
+              {result.revisao_recomendada && (
+                <div role="status" style={{ background: '#fff6e0', color: '#6b4a00', padding: '12px 16px', borderRadius: 8, fontSize: 14, margin: '12px 0' }}>
+                  Este resultado tem pontos de incerteza. Recomendamos a revisão por um professor.
                 </div>
-                <div className="score-description"><h3>Nota Geral</h3><p>{result.overall>=900? 'Excelente!':'Resultado gerado.'}</p></div>
-              </div>
-              <div className="competencies-grid">
-                {Object.entries(result.competencias).map(([label, comp], i)=> (
-                  <div key={label} className="competency-card">
-                    <div className="competency-header"><h4>{label}</h4><div className="competency-score">{comp.nota}</div></div>
-                    <div className="competency-title">{competencyTitles[i] || label}</div>
-                    <div className="competency-description">
-                      <strong>Feedback:</strong> {comp.feedback}<br/>
-                      <strong>Pontos Fortes:</strong> {comp.pontos_fortes}<br/>
-                      <strong>Pontos Fracos:</strong> {comp.pontos_fracos}<br/>
-                      <strong>Sugestões:</strong> {comp.sugestoes}
-                    </div>
+              )}
+
+              {result.status === 'anulada' && result.anulacao ? (
+                <div className="detailed-feedback">
+                  <h3><i className="fas fa-ban" /> Redação com indício de anulação</h3>
+                  <div className="feedback-content">
+                    <p>{result.anulacao.descricao}</p>
+                    {result.anulacao.evidencia && <p><em>Trecho: “{result.anulacao.evidencia}”</em></p>}
+                    <p style={{ fontSize: 12, opacity: 0.7 }}>
+                      Origem da detecção: {result.anulacao.origem === 'regra' ? 'regra automática' : 'modelo de IA'}. Nota atribuída: {result.nota_geral}.
+                    </p>
                   </div>
-                ))}
+                </div>
+              ) : (
+                <>
+                  <div className="overall-score">
+                    <div className="score-circle" style={{ background: `conic-gradient(var(--lime) ${(result.nota_geral / 1000) * 360}deg, var(--seashell-light) 0deg)` }}>
+                      <div className="score-value">{result.nota_geral}</div>
+                      <div className="score-max">/1000</div>
+                    </div>
+                    <div className="score-description"><h3>Nota Estimada</h3><p>Soma das cinco competências.</p></div>
+                  </div>
+                  <div className="competencies-grid">
+                    {result.competencias.map((c) => (
+                      <div key={c.id} className="competency-card">
+                        <div className="competency-header"><h4>{c.id}</h4><div className="competency-score">{c.nota}</div></div>
+                        <div className="competency-title">{c.nome}</div>
+                        <div className="competency-description">
+                          <p>{c.justificativa}</p>
+                          {c.evidencias.length > 0 && (
+                            <>
+                              <strong>Trechos citados:</strong>
+                              <ul>{c.evidencias.map((ev, i) => <li key={i}>“{ev.trecho}”{ev.comentario ? ` — ${ev.comentario}` : ''}</li>)}</ul>
+                            </>
+                          )}
+                          {c.pontos_fortes.length > 0 && (
+                            <>
+                              <strong>Pontos fortes:</strong>
+                              <ul>{c.pontos_fortes.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                            </>
+                          )}
+                          {c.melhorias.length > 0 && (
+                            <>
+                              <strong>Como melhorar:</strong>
+                              <ul>{c.melhorias.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                            </>
+                          )}
+                          {c.ajustes.map((a, i) => (
+                            <p key={i} style={{ fontSize: 12, opacity: 0.8 }}>Ajuste da regra {a.regra}: {a.de} → {a.para}. {a.motivo}</p>
+                          ))}
+                          <p style={{ fontSize: 12, opacity: 0.7 }}>Confiança da avaliação: {c.confianca}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {result.alertas.length > 0 && (
+                <div className="detailed-feedback">
+                  <h3><i className="fas fa-exclamation-triangle" /> Alertas</h3>
+                  <div className="feedback-content"><ul>{result.alertas.map((a, i) => <li key={i}>{a}</li>)}</ul></div>
+                </div>
+              )}
+
+              <p style={{ fontSize: 12, opacity: 0.7, marginTop: 12 }}>
+                Cartilha {result.versoes.regras} · pipeline {result.versoes.pipeline} · configuração {result.versoes.configuracao} · processado em {(result.uso.latencia_ms / 1000).toFixed(1)}s
+              </p>
+              <div className="results-actions">
+                <button className="btn-primary" onClick={reset}><i className="fas fa-plus" /> Nova Análise</button>
               </div>
-              <div className="detailed-feedback"><h3><i className="fas fa-comments"/> Observações Gerais</h3><div className="feedback-content"><p>{result.observacoes}</p><p style={{fontSize:12, opacity:0.7}}>Processado em {result.tempo}s</p></div></div>
-              <div className="results-actions"><button className="btn-secondary" onClick={()=>alert('Baixando relatório...')}><i className="fas fa-download"/> Baixar Relatório</button><button className="btn-primary" onClick={()=>{ setResult(null); setEssay(''); setTheme('');}}><i className="fas fa-plus"/> Nova Análise</button></div>
             </div>
           </div>
         </section>
       )}
+
       <section className="tips-section">
         <div className="section-container">
-          <h2 className="section-title"><i className="fas fa-lightbulb"/> Dicas para uma Redação Nota 1000</h2>
+          <h2 className="section-title"><i className="fas fa-lightbulb" /> Dicas para uma Boa Redação</h2>
           <div className="tips-grid">
-            <div className="tip-card"><div className="tip-icon"><i className="fas fa-pencil-alt"/></div><h3>Estrutura</h3><p>Organize sua redação em: introdução com tese, dois parágrafos de desenvolvimento e conclusão com proposta de intervenção.</p></div>
-            <div className="tip-card"><div className="tip-icon"><i className="fas fa-book"/></div><h3>Repertório</h3><p>Use referências de filósofos, dados estatísticos, fatos históricos ou exemplos da atualidade para enriquecer seus argumentos.</p></div>
-            <div className="tip-card"><div className="tip-icon"><i className="fas fa-link"/></div><h3>Conectivos</h3><p>Utilize conectivos variados para dar fluidez ao texto: "além disso", "por outro lado", "dessa forma", "portanto".</p></div>
-            <div className="tip-card"><div className="tip-icon"><i className="fas fa-bullseye"/></div><h3>Proposta</h3><p>Sua proposta de intervenção deve ter: ação, agente, modo/meio, finalidade e detalhamento.</p></div>
+            <div className="tip-card"><div className="tip-icon"><i className="fas fa-pencil-alt" /></div><h3>Estrutura</h3><p>Organize o texto em introdução com tese, desenvolvimento e conclusão com proposta de intervenção.</p></div>
+            <div className="tip-card"><div className="tip-icon"><i className="fas fa-book" /></div><h3>Repertório</h3><p>Use referências pertinentes ao tema e relacione-as ao seu argumento, sem copiar os textos motivadores.</p></div>
+            <div className="tip-card"><div className="tip-icon"><i className="fas fa-link" /></div><h3>Coesão</h3><p>Use conectivos variados para articular as ideias dentro e entre os parágrafos.</p></div>
+            <div className="tip-card"><div className="tip-icon"><i className="fas fa-bullseye" /></div><h3>Proposta</h3><p>A proposta de intervenção deve ter agente, ação, meio, finalidade e detalhamento, respeitando os direitos humanos.</p></div>
           </div>
         </div>
       </section>
