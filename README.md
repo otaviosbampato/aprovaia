@@ -11,7 +11,11 @@ Plataforma de preparação para o ENEM com correção de redações assistida po
 
 ## Sobre o Projeto
 
-O foco atual é a qualidade da correção de redações. As regras da cartilha oficial 2026 são versionadas no código, e o resultado é apresentado como segunda opinião, não como nota oficial. O cadastro é restrito a maiores de 18 anos.
+A redação é a parte mais pesada do ENEM e a que menos recebe explicação. O Aprova.ia usa IA para preencher essa lacuna, aplicada a uma regra concreta: a cartilha oficial do Inep para 2026.
+
+A IA não decide a nota. As regras da cartilha ficam versionadas como dados (níveis, competências, tetos de anulação e tangenciamento) e são validadas pelo código. O modelo propõe a avaliação com trechos citados da própria redação; trechos inexistentes são descartados, e a anulação só é aplicada com alta confiança e evidência. O resultado é apresentado como segunda opinião, não como nota oficial.
+
+O projeto também inclui autenticação completa (verificação de e-mail, recuperação de senha e sessões em cookie `HttpOnly`), cadastro restrito a maiores de 18 anos validado no servidor e documentos legais de LGPD e proteção de menores.
 
 ## Status
 
