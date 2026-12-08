@@ -1,12 +1,12 @@
 /* Questões & Gabaritos - Estilos específicos */
 
-/* Typography Override for Rethink Sans */
+/* Typography Override */
 .questoes-hero .hero-title,
 .filters-title,
 .section-title,
 .tip-card h3,
 .modal-header h3 {
-	font-family: 'Rethink Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-family: var(--font-sans);
 }
 
 /* Hero Section Questões */
