@@ -49,6 +49,8 @@ class RateLimits:
     email_by_ip: RateLimiter
     email_by_address: RateLimiter
     password_check_by_user: RateLimiter
+    grading_hour_by_user: RateLimiter
+    grading_day_by_user: RateLimiter
 
     def enforce(self, limiter: RateLimiter, key: str) -> None:
         if self.enabled and not limiter.allow(key):
@@ -60,7 +62,7 @@ class RateLimits:
             )
 
 
-def build_rate_limits(enabled: bool) -> RateLimits:
+def build_rate_limits(enabled: bool, grading_per_hour: int = 5, grading_per_day: int = 20) -> RateLimits:
     return RateLimits(
         enabled=enabled,
         login_by_email=RateLimiter(5, 15 * 60),
@@ -69,4 +71,25 @@ def build_rate_limits(enabled: bool) -> RateLimits:
         email_by_ip=RateLimiter(10, 60 * 60),
         email_by_address=RateLimiter(3, 60 * 60),
         password_check_by_user=RateLimiter(5, 15 * 60),
+        grading_hour_by_user=RateLimiter(grading_per_hour, 60 * 60),
+        grading_day_by_user=RateLimiter(grading_per_day, 24 * 60 * 60),
     )
+
+
+class InFlightGuard:
+    """Impede duas correções simultâneas do mesmo usuário (controle de custo)."""
+
+    def __init__(self) -> None:
+        self._active: set[str] = set()
+        self._lock = threading.Lock()
+
+    def acquire(self, key: str) -> bool:
+        with self._lock:
+            if key in self._active:
+                return False
+            self._active.add(key)
+            return True
+
+    def release(self, key: str) -> None:
+        with self._lock:
+            self._active.discard(key)
