@@ -3,5 +3,14 @@ venv/
 .venv/
 env/
 .env
+backend/.env
 __pycache__/
-__pycache__*
+*.py[cod]
+.pytest_cache/
+aprovaia.db
+backend/aprovaia.db
+
+# Dados de avaliação reais/privados e saídas de execuções (nunca versionar redações reais)
+backend/evaluation/private/
+backend/evaluation/runs/
+backend/evaluation/*.predictions.jsonl

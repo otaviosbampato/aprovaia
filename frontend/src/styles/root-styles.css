@@ -7,6 +7,7 @@
 @import '../legacy/planos.css';
 @import '../legacy/questoes.css';
 @import '../legacy/redacoach.css';
+@import './auth.css';
 
 /* Additional React specific resets */
 html, body, #root { height: 100%; width:100%; max-width:100%; }

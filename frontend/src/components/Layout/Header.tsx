@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../auth/context';
 
 const Header: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -59,9 +62,17 @@ const Header: React.FC = () => {
           </ul>
         </nav>
         <div className="header-actions">
-          <button className="cta-button" onClick={()=>window.location.href='/planos'}>
-            <i className="fas fa-rocket"/> Começar Agora
-          </button>
+          {user ? (
+            <>
+              <Link to="/conta" className="cta-button"><i className="fas fa-user"/> Minha conta</Link>
+              <button className="cta-button ghost" onClick={()=>{ void logout().then(()=>navigate('/')); }}>Sair</button>
+            </>
+          ) : user === null ? (
+            <>
+              <Link to="/login" className="cta-button ghost">Entrar</Link>
+              <Link to="/cadastro" className="cta-button"><i className="fas fa-rocket"/> Criar conta</Link>
+            </>
+          ) : null}
         </div>
         <div className="mobile-menu-toggle" onClick={(e)=>{e.stopPropagation(); setMobileOpen(o=>!o);}}>
           <i className="fas fa-bars" />
