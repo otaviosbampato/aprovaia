@@ -9,3 +9,8 @@ __pycache__/
 .pytest_cache/
 aprovaia.db
 backend/aprovaia.db
+
+# Dados de avaliação reais/privados e saídas de execuções (nunca versionar redações reais)
+backend/evaluation/private/
+backend/evaluation/runs/
+backend/evaluation/*.predictions.jsonl
