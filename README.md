@@ -1,13 +1,10 @@
 <p align="center">
-  <img src="docs/assets/logo.png" alt="Logo Aprova.ia" width="160" />
+  <img src="assets/logo-outline.png" alt="Logo Aprova.ia" width="360" />
 </p>
 
 # Aprova.ia
 
 Plataforma de preparação para o ENEM com correção de redações assistida por IA, baseada na cartilha oficial do Inep.
-
-> [!NOTE]
-> Parte da interface ainda usa dados de exemplo, veja [Status](#status).
 
 ## Sobre o Projeto
 
