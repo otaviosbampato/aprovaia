@@ -128,7 +128,7 @@ Esse rollback deve ser testado primeiro em staging, nunca diretamente em produç
 
 ### P5 — Conta e modelo de IA
 
-**Situação:** Claude foi recomendado, mas modelo, região/processamento, limites, fallback e orçamento ainda não foram fechados.
+**Situação:** Claude foi recomendado, mas modelo, região/processamento, limites, fallback e orçamento ainda não foram fechados. A Etapa 4 deixou pipeline, endpoint, avaliação offline e testes prontos com provedor simulado; falta apenas o cliente real (`app/grading/factory.py` hoje devolve sempre `DisabledProvider`, e `POST /corrections` responde 503).
 
 **Você deve fazer manualmente:**
 
@@ -140,7 +140,7 @@ Esse rollback deve ser testado primeiro em staging, nunca diretamente em produç
 - aprovar verba para testar 100 redações representativas;
 - decidir fallback e comportamento em indisponibilidade.
 
-**Eu posso fazer depois:** implementar o cliente de IA e instrumentar custo, latência e falhas na Etapa 4, sem iniciar essa integração agora.
+**Eu posso fazer depois:** implementar o cliente de IA real atrás da interface `GradingProvider`, rodar a avaliação offline com redações rotuladas e medir custo, latência e falhas. Sem esse conjunto (≥100 redações licenciadas e rotuladas por especialistas), nenhuma acurácia pode ser afirmada.
 
 ### P6 — Regras comerciais finais e Mercado Pago
 
