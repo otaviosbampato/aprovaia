@@ -1,11 +1,11 @@
 /* RedaCoach Específico - Estilos adicionais */
 
-/* Typography Override for Rethink Sans */
+/* Typography Override */
 .redacoach-hero .hero-title,
 .filters-title,
 .section-title,
 .tip-card h3 {
-	font-family: 'Rethink Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-family: var(--font-sans);
 }
 
 /* Hero Section RedaCoach */
@@ -140,7 +140,7 @@
 
 .essay-theme { flex: 1; }
 .essay-theme label { display:block; font-weight:600; color:var(--oxford-blue); margin-bottom:.5rem; }
-.theme-input { width:100%; padding:.75rem 1rem; border:2px solid var(--seashell-light); border-radius:10px; font-size:1rem; outline:none; transition:var(--transition-smooth); background: lightgray; color: black }
+.theme-input { width:100%; padding:.75rem 1rem; border:2px solid var(--seashell-light); border-radius:10px; font-size:1rem; outline:none; transition:var(--transition-smooth); background: var(--seashell-light); color: var(--oxford-blue) }
 .theme-input:focus { border-color:var(--lime); box-shadow:0 0 0 3px rgba(198,249,31,.1); }
 .word-count { background:var(--seashell-light); padding:.5rem 1rem; border-radius:20px; font-weight:600; color:var(--oxford-blue); white-space:nowrap; }
 .essay-textarea { width:100%; min-height:400px; padding:1.5rem; border:2px solid var(--seashell-light); border-radius:15px; font-size:1rem; line-height:1.6; font-family:inherit; resize:vertical; outline:none; transition:var(--transition-smooth); background:var(--seashell-light); color: black }
@@ -175,10 +175,10 @@
 
 /* Buttons */
 .btn-primary,.btn-secondary { padding:.75rem 2rem; border:none; border-radius:10px; font-size:1rem; font-weight:600; cursor:pointer; transition:var(--transition-smooth); display:flex; align-items:center; gap:.5rem; text-decoration:none; justify-content:center; min-width:150px; }
-.btn-primary { background:var(--lime); color:var(--oxford-blue); }
-.btn-primary:hover { background:var(--lime-light); transform:translateY(-2px); box-shadow:var(--shadow-medium); }
-.btn-secondary { background:var(--seashell-light); color:var(--oxford-blue); border:2px solid var(--hookers-green); }
-.btn-secondary:hover { background:var(--hookers-green); color:#fff; transform:translateY(-2px); }
+.btn-primary { background:var(--oxford-blue); color:#fff; }
+.btn-primary:hover { background:var(--oxford-blue-light); }
+.btn-secondary { background:transparent; color:var(--oxford-blue); border:1px solid rgba(5,19,50,.25); }
+.btn-secondary:hover { background:rgba(5,19,50,.05); border-color:var(--oxford-blue); }
 .btn-primary:disabled,.btn-secondary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
 
 /* Results Section */
